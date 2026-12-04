@@ -13,7 +13,6 @@ import { supabase } from "@/lib/supabase";
 import { uploadImageFile } from "@/lib/supabase-storage";
 import {
   BadgeCheck,
-  CalendarDays,
   Eye,
   EyeOff,
   Filter,
@@ -34,18 +33,6 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 
 function getTodayDate() {
   return new Date().toISOString().slice(0, 10);
-}
-
-function formatDate(date: string) {
-  if (!date) {
-    return "Sin fecha";
-  }
-
-  return new Date(`${date}T00:00:00`).toLocaleDateString("es-PE", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  });
 }
 
 export default function AdminDeliveriesPage() {
@@ -375,8 +362,8 @@ export default function AdminDeliveriesPage() {
           </h2>
 
           <p className="mt-2 text-sm font-semibold leading-6 text-slate-500">
-            Solo necesitas la foto y la fecha. Se mostrará como prueba visual
-            de confianza, con el sello de entrega verificada.
+            Solo necesitas la foto. Se mostrará como prueba visual de
+            confianza, con el sello de entrega verificada.
           </p>
 
           {errorMessage && (
@@ -394,17 +381,8 @@ export default function AdminDeliveriesPage() {
           )}
 
           <div className="mt-6 grid gap-4">
-            <div className="grid gap-4 sm:grid-cols-[1fr_120px]">
-              <InputField
-                label="Fecha de entrega"
-                value={form.deliveredAt}
-                onChange={(value) =>
-                  setForm({ ...form, deliveredAt: value })
-                }
-                type="date"
-                icon={CalendarDays}
-              />
-
+            {/* La fecha ya no se pide: se guarda sola (hoy) y no se muestra en la web */}
+            <div className="max-w-[160px]">
               <InputField
                 label="Posición"
                 value={form.position}
@@ -733,10 +711,6 @@ function DeliveryCard({
           <span className="rounded-full bg-blue-50 px-3 py-2 text-xs font-black text-[#0057A8]">
             Posición {delivery.position}
           </span>
-
-          <span className="rounded-full bg-slate-100 px-3 py-2 text-xs font-black text-slate-600">
-            {formatDate(delivery.deliveredAt)}
-          </span>
         </div>
 
         <div className="mt-5 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
@@ -786,4 +760,4 @@ function EmptyState() {
       </p>
     </div>
   );
-}
+}

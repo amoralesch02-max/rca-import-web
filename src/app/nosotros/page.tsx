@@ -26,18 +26,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 const container = "mx-auto max-w-7xl px-5 md:px-6";
 
-function formatDate(date: string, month: "short" | "long" = "short") {
-  if (!date) {
-    return "";
-  }
-
-  return new Date(`${date}T00:00:00`).toLocaleDateString("es-PE", {
-    day: "2-digit",
-    month,
-    year: "numeric",
-  });
-}
-
 export default function AboutPage() {
   const [settings, setSettings] =
     useState<StoreSettings>(DEFAULT_STORE_SETTINGS);
@@ -199,12 +187,6 @@ export default function AboutPage() {
                       <BadgeCheck size={13} />
                       Entrega verificada
                     </span>
-
-                    {delivery.deliveredAt && (
-                      <span className="absolute bottom-3 left-3 rounded-md bg-slate-950/75 px-2.5 py-1 text-[11px] font-semibold text-white">
-                        {formatDate(delivery.deliveredAt)}
-                      </span>
-                    )}
                   </button>
                 </Reveal>
               ))}
@@ -333,15 +315,11 @@ export default function AboutPage() {
                 Entrega verificada
               </span>
 
-              <span className="flex items-center gap-3 text-slate-500">
-                {selected.deliveredAt && formatDate(selected.deliveredAt, "long")}
-
-                {deliveries.length > 1 && (
-                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
-                    {selectedIndex + 1}/{deliveries.length}
-                  </span>
-                )}
-              </span>
+              {deliveries.length > 1 && (
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
+                  {selectedIndex + 1}/{deliveries.length}
+                </span>
+              )}
             </div>
           </div>
 
