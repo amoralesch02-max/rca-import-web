@@ -65,9 +65,21 @@ const CART_KEY = "rca_import_cart";
 const RESERVATIONS_KEY = "rca_import_reservations";
 const LAST_RESERVATION_KEY = "rca_import_last_reservation";
 
+// Sin 0/O ni 1/I/L para que el cliente no se confunda al escribirlo.
+const RESERVATION_CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+const RESERVATION_CODE_LENGTH = 8;
+
+// El código funciona como "llave" para ver la reserva: debe ser imposible de
+// adivinar (31^8 ≈ 850 mil millones de combinaciones).
 function generateReservationId() {
   const year = new Date().getFullYear();
-  const random = Math.floor(1000 + Math.random() * 9000);
+  const bytes = new Uint32Array(RESERVATION_CODE_LENGTH);
+  crypto.getRandomValues(bytes);
+
+  let random = "";
+  for (const value of bytes) {
+    random += RESERVATION_CODE_ALPHABET[value % RESERVATION_CODE_ALPHABET.length];
+  }
 
   return `RCA-${year}-${random}`;
 }

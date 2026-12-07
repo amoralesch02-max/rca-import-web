@@ -90,6 +90,12 @@ const adminLinks = [
     description: "Portada visual",
   },
   {
+    label: "Optimizar fotos",
+    href: "/admin/optimizar-fotos",
+    icon: Sparkles,
+    description: "Fotos más livianas",
+  },
+  {
     label: "Configuración",
     href: "/admin/configuracion",
     icon: Settings,

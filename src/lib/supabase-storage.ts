@@ -38,6 +38,14 @@ export async function uploadImageFile(originalFile: File, folder = "general") {
     folder.startsWith("banners") ? 2000 : 1600
   );
 
+  return uploadPreparedImage(file, folder);
+}
+
+/**
+ * Sube una imagen que ya viene lista (comprimida), sin volver a procesarla.
+ * La usan uploadImageFile y el optimizador de fotos del panel.
+ */
+export async function uploadPreparedImage(file: File, folder = "general") {
   if (file.size > 10 * 1024 * 1024) {
     return {
       success: false,
