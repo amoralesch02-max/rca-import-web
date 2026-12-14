@@ -41,7 +41,7 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
   yapeNumber: "953 447 289",
   yapeOwner: "Robert Edinzon Ccallo Aguilar",
   address:
-    "TACNA - CENTRO COMERCIAL TUPAC AMARUI-C#62 (Ref. frente al colegio Carlos Armando Laura)",
+    "Av. Industrial con Calle Hermanos Reynoso, 2.º piso, stand 30 – Tacna",
   facebook: "RCAImportss",
   instagram: "rcaimportss",
   tiktok: "rca_import_peru",

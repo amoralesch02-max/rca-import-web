@@ -23,6 +23,7 @@ import {
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { STORE_DIRECTIONS_URL, STORE_MAP_EMBED_URL } from "@/lib/store-location";
 
 const catalogLinks = [
   { label: "Todos los productos", href: "/catalogo" },
@@ -41,12 +42,6 @@ const supportLinks = [
   { label: "Catálogo mayorista", href: "/catalogo?tipo=mayorista" },
 ];
 
-/**
- * Lo que se busca en Google Maps para el mapa del pie de página.
- * Si el punto no queda exacto, cámbialo por el nombre del local tal como
- * aparece en Google Maps (o por sus coordenadas, ej. "-18.0146,-70.2536").
- */
-const MAP_QUERY = "Centro Comercial Túpac Amaru, Tacna, Perú";
 
 function TrustChip({ icon: Icon, label }: { icon: LucideIcon; label: string }) {
   return (
@@ -269,13 +264,13 @@ export default function SiteFooter() {
             <div className="mt-4 overflow-hidden rounded-xl border border-white/10 bg-white/5">
               <iframe
                 title="Ubicación de la tienda en Google Maps"
-                src={`https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=16&output=embed`}
+                src={STORE_MAP_EMBED_URL}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="block h-32 w-full border-0"
               />
               <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`}
+                href={STORE_DIRECTIONS_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center justify-center gap-2 py-2 text-xs font-semibold text-slate-300 transition hover:text-white"

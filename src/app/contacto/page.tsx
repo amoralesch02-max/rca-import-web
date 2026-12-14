@@ -19,6 +19,7 @@ import {
   Wallet,
 } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { STORE_DIRECTIONS_URL } from "@/lib/store-location";
 import { type ComponentType, useEffect, useMemo, useState } from "react";
 
 function cleanHandle(handle: string) {
@@ -103,12 +104,6 @@ export default function ContactPage() {
       "Hola, estoy interesado en aprender a importar con RCA IMPORT. ¿Podrías brindarme más información?"
     );
   }, [settings.whatsappMain]);
-
-  const mapsUrl = useMemo(() => {
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      settings.address
-    )}`;
-  }, [settings.address]);
 
   const socialLinks = [
     {
@@ -235,7 +230,7 @@ export default function ContactPage() {
 
               <div className="mt-3 flex flex-wrap gap-2">
                 <a
-                  href={mapsUrl}
+                  href={STORE_DIRECTIONS_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-brand hover:text-brand"
