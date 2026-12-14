@@ -21,6 +21,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa6";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { STORE_DIRECTIONS_URL, STORE_MAP_EMBED_URL } from "@/lib/store-location";
@@ -118,17 +119,23 @@ export default function SiteFooter() {
   const socialLinks = [
     {
       label: "Facebook",
-      short: "F",
+      icon: FaFacebookF,
+      // Colores oficiales de cada red
+      className: "bg-[#1877F2]",
       href: getSocialUrl("facebook", settings.facebook),
     },
     {
       label: "Instagram",
-      short: "IG",
+      icon: FaInstagram,
+      className:
+        "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285AEB_90%)]",
       href: getSocialUrl("instagram", settings.instagram),
     },
     {
       label: "TikTok",
-      short: "TT",
+      icon: FaTiktok,
+      className:
+        "bg-black ring-1 ring-white/15 [&>svg]:[filter:drop-shadow(-1.5px_-1.5px_0_#25F4EE)_drop-shadow(1.5px_1.5px_0_#FE2C55)]",
       href: getSocialUrl("tiktok", settings.tiktok),
     },
   ];
@@ -187,9 +194,10 @@ export default function SiteFooter() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-xs font-bold text-slate-300 transition hover:border-brand hover:text-white"
+                  title={social.label}
+                  className={`flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-lg shadow-black/30 transition duration-200 hover:-translate-y-0.5 hover:brightness-110 ${social.className}`}
                 >
-                  {social.short}
+                  <social.icon size={18} aria-hidden="true" />
                 </a>
               ))}
             </div>
