@@ -275,7 +275,7 @@ export function validateProductOptions(
 /**
  * La mayor oferta del producto, revisando todas sus capacidades.
  * Devuelve null si ninguna capacidad (ni el precio general) tiene oferta.
- * Se usa en el filtro "Solo ofertas" y en el pop-up de Black Friday.
+ * Se usa en el filtro "Solo ofertas" del catálogo.
  */
 export function getBestOffer(product: ProductOptionsSource) {
   const storages = getProductStorages(product);

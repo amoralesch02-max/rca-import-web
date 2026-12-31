@@ -64,7 +64,7 @@ export default function AdminLoginPage() {
         <aside className="bg-slate-950 p-8 text-white md:p-10">
           <div className="relative h-20 w-20 overflow-hidden rounded-[2rem] bg-white shadow-sm">
             <Image
-              src="/logo-rca.png"
+              src="/logo-mark.webp"
               alt="Logo RCA IMPORT"
               fill
               className="object-contain p-2"

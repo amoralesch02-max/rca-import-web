@@ -166,7 +166,7 @@ export default function SiteFooter() {
             <div className="flex items-center gap-3">
               <div className="relative h-10 w-10 overflow-hidden rounded-xl bg-white">
                 <Image
-                  src="/logo-rca.png"
+                  src="/logo-mark.webp"
                   alt="Logo RCA IMPORT"
                   fill
                   sizes="40px"

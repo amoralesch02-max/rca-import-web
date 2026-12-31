@@ -246,7 +246,7 @@ export default function AdminShell({
 
                 <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
                   <Image
-                    src="/logo-rca.png"
+                    src="/logo-mark.webp"
                     alt="Logo RCA IMPORT"
                     fill
                     sizes="48px"
@@ -398,7 +398,7 @@ function AdminBrand({ compact = false }: { compact?: boolean }) {
     >
       <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
         <Image
-          src="/logo-rca.png"
+          src="/logo-mark.webp"
           alt="Logo RCA IMPORT"
           fill
           sizes="48px"

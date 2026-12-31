@@ -130,7 +130,7 @@ function CatalogContent() {
     setMinPrice("");
     setMaxPrice("");
     setOnlyAvailable(false);
-    // ?ofertas=1 abre el catálogo con "Solo ofertas" marcado (pop-up Black Friday)
+    // ?ofertas=1 abre el catálogo con "Solo ofertas" marcado (útil para enlaces de promociones)
     setOnlyDeals(params.get("ofertas") === "1");
     // Solo debe reaccionar a la dirección y a que los datos terminen de cargar
     // eslint-disable-next-line react-hooks/exhaustive-deps
