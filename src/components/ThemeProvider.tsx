@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
  * - "Vista previa": al abrir la tienda con ?tema=navidad, ese navegador ve el
  *   tema aunque no esté activo para el público. Dura mientras la pestaña esté
  *   abierta y muestra un aviso para poder salir.
- * - El panel admin nunca usa el tema.
+ * - El panel admin y /seminuevos nunca usan el tema.
  *
  * El script de layout.tsx aplica el tema recordado antes de que se dibuje la
  * página (para evitar el parpadeo); este componente lo confirma y corrige.
@@ -44,7 +44,10 @@ function readStorage(storage: "session" | "local", key: string) {
 
 export default function ThemeProvider() {
   const pathname = usePathname();
-  const isAdmin = pathname.startsWith("/admin");
+  // El panel admin y la página de Seminuevos reales (diseño propio) nunca
+  // usan el tema de temporada.
+  const isAdmin =
+    pathname.startsWith("/admin") || pathname.startsWith("/seminuevos");
 
   const [publicTheme, setPublicTheme] = useState<string | null>(null);
   const [preview, setPreview] = useState<string | null>(null);

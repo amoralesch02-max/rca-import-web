@@ -19,6 +19,7 @@ import {
   Menu,
   Package,
   Settings,
+  Smartphone,
   ShieldCheck,
   Sparkles,
   Tags,
@@ -70,6 +71,12 @@ const adminLinks = [
     href: "/admin/pagos",
     icon: Wallet,
     description: "Validación Yape",
+  },
+  {
+    label: "Seminuevos reales",
+    href: "/admin/seminuevos",
+    icon: Smartphone,
+    description: "Fotos reales por equipo",
   },
   {
   label: "Entregas",

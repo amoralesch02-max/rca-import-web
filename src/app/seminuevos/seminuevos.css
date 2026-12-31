@@ -1,0 +1,59 @@
+/*
+ * Estilos propios de la página de Seminuevos reales.
+ * Usa otra paleta que la tienda principal (papel cálido + verde esmeralda)
+ * para que se sienta como una sección aparte, con la marca RCA IMPORT.
+ */
+
+.sn-page {
+  --sn-paper: #f4f1ea;
+  --sn-card: #fffdf8;
+  --sn-ink: #16140f;
+  --sn-muted: #6b655a;
+  --sn-line: #e4ded1;
+  --sn-accent: #0f9d6b;
+  --sn-accent-hover: #0b7f57;
+  --sn-accent-soft: #e2f3ea;
+  --sn-amber: #b7791f;
+
+  background: var(--sn-paper);
+  color: var(--sn-ink);
+}
+
+.sn-display {
+  font-family: var(--font-sn), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Textura muy suave de fondo en el encabezado */
+.sn-hero {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(15, 157, 107, 0.16), transparent 60%),
+    radial-gradient(40rem 24rem at -10% 120%, rgba(183, 121, 31, 0.12), transparent 60%),
+    var(--sn-paper);
+}
+
+.sn-card-photo {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sn-card:hover .sn-card-photo {
+  transform: scale(1.04);
+}
+
+.sn-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.sn-scroll {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-card-photo {
+    transition: none;
+  }
+
+  .sn-card:hover .sn-card-photo {
+    transform: none;
+  }
+}

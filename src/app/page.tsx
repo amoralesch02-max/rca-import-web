@@ -11,6 +11,7 @@ import ProductCardSkeleton from "@/components/ProductCardSkeleton";
 import PublicProductCard from "@/components/PublicProductCard";
 import Reveal from "@/components/Reveal";
 import ScrollToTop from "@/components/ScrollToTop";
+import { SeminuevosTeaser } from "@/components/seminuevos/SeminuevosPromo";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { categoryItems } from "@/data/products";
@@ -425,6 +426,9 @@ export default function HomePage() {
           )}
         </div>
       </section>
+
+      {/* ================= SEMINUEVOS REALES (abre otra pestaña) ================= */}
+      <SeminuevosTeaser />
 
       {/* ================= MAYORISTA (oculto: ver SHOW_WHOLESALE) ================= */}
       {SHOW_WHOLESALE && (

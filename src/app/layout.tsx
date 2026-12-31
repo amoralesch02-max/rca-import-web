@@ -19,7 +19,7 @@ const inter = Inter({
 // (?tema=navidad). ThemeProvider lo confirma después con los datos reales.
 const THEME_SCRIPT = `(function(){try{
 var path=location.pathname;
-if(path.indexOf("/admin")===0)return;
+if(path.indexOf("/admin")===0||path.indexOf("/seminuevos")===0)return;
 var valid={navidad:1,"anio-nuevo":1};
 var q=new URLSearchParams(location.search).get("tema");
 if(q){if(valid[q]){sessionStorage.setItem("rca_theme_preview",q)}else{sessionStorage.removeItem("rca_theme_preview")}}

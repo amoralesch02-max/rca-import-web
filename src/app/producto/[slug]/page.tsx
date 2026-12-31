@@ -6,6 +6,7 @@ import ProductPurchaseActions from "@/components/ProductPurchaseActions";
 import PublicProductCard from "@/components/PublicProductCard";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import { SeminuevosInlineLink } from "@/components/seminuevos/SeminuevosPromo";
 import {
   getSupabaseProductBySlug,
   getSupabaseProducts,
@@ -473,6 +474,9 @@ export default function ProductDetailPage() {
               <WhatsAppIcon size={16} />
               ¿Dudas? Escríbenos por WhatsApp
             </a>
+
+            {/* Solo en seminuevos: acceso a las fotos reales (otra pestaña) */}
+            {product.condition === "Seminuevo" && <SeminuevosInlineLink />}
 
             {/* Compra segura */}
             <div className="mt-5 grid gap-2.5 rounded-2xl border border-line bg-white p-4 sm:grid-cols-2">
